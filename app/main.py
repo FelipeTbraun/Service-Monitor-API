@@ -16,3 +16,5 @@ def health():
     return {"status": "ok"}
 
 #Comando para rodar: uvicorn app.main:app --reload 
+#Rodar e entrar na rota /docs
+# Ao criar uma rota em post, use como exemplo : {"nome": "Meu site", "url": "https://example.com"}
