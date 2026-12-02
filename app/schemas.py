@@ -1,4 +1,6 @@
-from pydantic import BaseModel, Field, HttpUrl
+from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 
 
 class ServicoCreate(BaseModel):
@@ -8,8 +10,22 @@ class ServicoCreate(BaseModel):
 
 
 class ServicoOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     nome: str
     url: str
     intervalo_segundos: int
     ativo: bool
+
+
+class ChecagemOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    servico_id: int
+    verificado_em: datetime
+    ok: bool
+    status_code: int | None
+    tempo_ms: int | None
+    erro: str | None
