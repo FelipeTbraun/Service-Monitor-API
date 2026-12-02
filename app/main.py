@@ -14,3 +14,5 @@ app.include_router(servicos.router)
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+#Comando para rodar: uvicorn app.main:app --reload 
